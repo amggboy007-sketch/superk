@@ -58,4 +58,4 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 document.querySelectorAll('[data-interval]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-interval]').forEach(x=>x.classList.remove('active'));b.classList.add('active');interval=b.dataset.interval;loadMarket()}));
 $('refresh-btn').addEventListener('click',loadMarket);$('analyze-btn').addEventListener('click',runAnalysis);$('clear-history').addEventListener('click',()=>{localStorage.removeItem('gold-analysis-history');renderHistory();notify('ล้างประวัติแล้ว')});
 document.querySelectorAll('.nav-item').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
-renderHistory();loadMarket();
+customElements.whenDefined('tv-mini-chart').then(()=>setTimeout(()=>{$('tv-fallback').style.display='none'},1800)).catch(()=>{});\nrenderHistory();loadMarket();
