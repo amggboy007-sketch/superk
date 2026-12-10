@@ -1,29 +1,38 @@
-# Super K
+# Gold Trading Analysis
 
-A fresh responsive store/inventory management web app using Supabase. The provided legacy `index.html` was used only as a visual and workflow reference; its old backend and data are not reused.
+Public XAU/USD analysis dashboard built from the former Super K repository.
 
-## Supabase project
-- Project ref: `tataeikxoymbnvwxnwvx`
-- Region: Singapore (`ap-southeast-1`)
-- Frontend uses only the project's publishable key. Never put a service-role key in browser code.
+## Frontend
+- Responsive black/white dashboard with bottom navigation.
+- TradingView Mini Chart for visual market context.
+- Twelve Data OHLC via Supabase Edge Function.
+- CCI(20) and MACD(12,26,9) calculated from returned OHLC candles.
+- AI explanation endpoint (requires an OpenAI API key).
+- Local-device analysis history.
 
-## Current features in this first build
-- Responsive Thai dashboard and mobile bottom navigation
-- Email/password Supabase Auth
-- First registered account bootstraps as admin username `kiangkai`
-- Branch selector (initial branches: สำนักงานใหญ่, ศาลายา)
-- Product list, add product, stock adjustments and movement history
-- Employee job records
-- Admin user directory and branch-role assignment
-- Admin chat room schema, text/image/audio attachments, unread indicators
-- Each chat message has its own `expires_at` (3 days after sending)
+## Deploy the static site
+The existing GitHub Pages workflow deploys the root of `main` on every push to `main`.
 
-## Setup
-1. Host `index.html` on a static host (GitHub Pages or another static host).
-2. Configure Supabase Auth email confirmation and allowed redirect URLs for the chosen site domain.
-3. Register the first admin account. It becomes `kiangkai` and receives manager/admin membership for the seeded branches.
-4. Staff users can create an account from the website. The first account becomes `kiangkai`; later accounts are created as staff with no branch access until the admin assigns a branch in **จัดการผู้ใช้**.
-5. Deploy `supabase/functions/chat-cleanup/index.ts` with JWT verification enabled. Schedule it to run periodically using a server-side service-role JWT. The function deletes expired files through the Storage API, then deletes expired message rows. Do not expose the service-role key in the website.
+## Configure Supabase Edge Functions
+Project ref: `tataeikxoymbnvwxnwvx`
 
-## Notes
-This is the first implementation baseline, not a finished production POS. Sales checkout, barcode camera scanning, scheduled cleanup wiring, and end-to-end tests still need implementation and testing before production use. The cleanup Edge Function is deployed, but its recurring schedule still needs to be configured with a server-side service-role credential.
+Deploy:
+```sh
+supabase functions deploy market-data --project-ref tataeikxoymbnvwxnwvx
+supabase functions deploy ai-analysis --project-ref tataeikxoymbnvwxnwvx
+```
+
+Set secrets in Supabase (never commit these values):
+```sh
+supabase secrets set TWELVE_DATA_API_KEY=YOUR_TWELVE_DATA_KEY --project-ref tataeikxoymbnvwxnwvx
+supabase secrets set OPENAI_API_KEY=YOUR_OPENAI_KEY --project-ref tataeikxoymbnvwxnwvx
+```
+Optional model override: `OPENAI_MODEL`.
+
+## Important
+- The frontend contains no provider secret keys.
+- TradingView is a visual widget only; indicators use Twelve Data OHLC.
+- Confirm the Twelve Data account supports the exact XAU/USD instrument and requested intervals. The function reports provider errors rather than silently substituting another symbol.
+- Public Edge Function access is read-only for market data; configure suitable rate limits before heavy public traffic.
+- Existing Super K database migrations are retained and are not dropped by this redesign.
+- AI analysis is unavailable until `OPENAI_API_KEY` is configured.
