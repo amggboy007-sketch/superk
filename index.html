@@ -1,72 +1,60 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090b0e">
-<meta name="description" content="Gold Trading Analysis — กราฟทองคำ XAU/USD จาก TradingView">
-<title>Gold Trading Analysis | XAU/USD</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10"><meta name="description" content="Gold Trading Analysis with TradingView chart and paper trading simulator">
+<title>Gold Trading | XAU/USD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
 <div class="app-shell">
-<header class="topbar">
-<a class="brand" href="#home"><span class="brand-mark">G</span><span><b>GOLD</b><small>TRADING ANALYSIS</small></span></a>
-<div class="top-actions"><span class="market-status live"><i></i><span>TRADINGVIEW DATA</span></span></div>
-</header>
+<header class="topbar"><a class="brand" href="#home"><span class="brand-mark">G</span><span><b>GOLD</b><small>XAU/USD TERMINAL</small></span></a><span class="market-status live"><i></i><span>TRADINGVIEW</span></span></header>
 <main id="home" class="main-content">
-<section class="page-heading"><div><p class="eyebrow">MARKET OVERVIEW</p><h1>Gold Market</h1><p class="subheading">วิเคราะห์ทองคำ Spot · XAU/USD</p></div><div class="updated">แหล่งข้อมูล <b>TradingView</b></div></section>
-<section class="price-card panel">
-<div class="price-top"><span class="symbol-pill">XAU / USD</span><span class="source-label">TRADINGVIEW · OANDA</span></div>
-<div class="price-line"><div><div class="price-value">ราคาตลาด XAUUSD</div><div class="price-change neutral">ดูราคาล่าสุดจากกราฟด้านล่าง</div></div><div class="price-unit">GOLD <span>Spot</span></div></div>
-<div class="price-foot"><span>ข้อมูลจาก TradingView Widget</span><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">เปิดหน้าราคา ↗</a></div>
-</section>
-<section class="section-block chart-section" id="chart-section">
-<div class="section-heading"><div><p class="eyebrow">LIVE MARKET CHART</p><h2>กราฟราคาทองคำ</h2></div><span class="tag">FREE WIDGET</span></div>
-<div class="tv-wrap" style="height:560px;min-height:420px">
+<section class="chart-section" id="chart-section">
+<div class="section-heading"><div><p class="eyebrow">XAUUSD · OANDA</p><h1>Gold / US Dollar</h1></div><a class="chart-link" href="https://www.tradingview.com/symbols/OANDA-XAUUSD/" target="_blank" rel="noopener">TradingView ↗</a></div>
+<div class="tv-wrap chart-landscape">
 <div class="tradingview-widget-container" style="height:100%;width:100%">
-<div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
-<div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/OANDA-XAUUSD/" rel="noopener" target="_blank"><span>ดูกราฟ XAUUSD บน TradingView</span></a></div>
+<div class="tradingview-widget-container__widget" style="height:calc(100% - 24px);width:100%"></div>
+<div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/OANDA-XAUUSD/" rel="noopener" target="_blank"><span>TradingView · XAUUSD</span></a></div>
 <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Asia/Bangkok","theme":"light","style":"1","locale":"th","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}
+{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Asia/Bangkok","theme":"light","style":"1","locale":"th","allow_symbol_change":false,"calendar":false,"hide_side_toolbar":true,"support_host":"https://www.tradingview.com"}
 </script>
-</div>
-</div>
-<p class="helper-note">กราฟและราคาจะแสดงจากระบบของ TradingView โดยตรง ไม่ผ่าน API ของเว็บไซต์นี้ สามารถเปลี่ยน Timeframe ซูม และเลื่อนกราฟจากแถบเครื่องมือในกราฟได้</p>
+</div></div>
+<p class="chart-caption">กราฟราคาจาก TradingView · ปรับช่วงเวลาและเลื่อนดูกราฟได้</p>
 </section>
 <section class="section-block" id="analysis-section">
-<div class="section-heading"><div><p class="eyebrow">TECHNICAL ANALYSIS</p><h2>สัญญาณทางเทคนิค</h2></div><span class="tag">TRADINGVIEW</span></div>
-<div class="tv-wrap" style="min-height:440px">
-<div class="tradingview-widget-container" style="width:100%">
-<div class="tradingview-widget-container__widget"></div>
+<div class="section-heading"><div><p class="eyebrow">MARKET SIGNALS</p><h2>Technical Analysis</h2></div><span class="tag">TRADINGVIEW</span></div>
+<div class="tv-wrap technical-wrap"><div class="tradingview-widget-container" style="width:100%"><div class="tradingview-widget-container__widget"></div>
 <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
-{"interval":"1D","width":"100%","isTransparent":false,"height":"450","symbol":"OANDA:XAUUSD","showIntervalTabs":true,"displayMode":"single","locale":"th","colorTheme":"light"}
-</script>
-</div>
-</div>
-<p class="helper-note">สัญญาณทางเทคนิคและค่า Indicator เป็นข้อมูลที่ Widget ของ TradingView แสดงให้ดู ไม่ได้ถูกดึงออกมาคำนวณซ้ำในเว็บไซต์</p>
+{"interval":"1h","width":"100%","isTransparent":false,"height":"300","symbol":"OANDA:XAUUSD","showIntervalTabs":true,"displayMode":"single","locale":"th","colorTheme":"light"}
+</script></div></div>
 </section>
-<section class="section-block" id="about-section">
-<div class="section-heading"><div><p class="eyebrow">ABOUT THIS DASHBOARD</p><h2>ข้อมูลและข้อจำกัด</h2></div><span class="tag">NO API KEY</span></div>
-<div class="panel summary-panel">
-<div class="summary-row"><span>ผู้ให้บริการข้อมูล</span><b>TradingView</b></div>
-<div class="summary-row"><span>ค่าใช้จ่าย API</span><b class="bull">ไม่ต้องใช้</b></div>
-<div class="summary-row"><span>API Key / Login</span><b class="bull">ไม่ต้องใช้</b></div>
-<p class="helper-note">เว็บไซต์ฝังกราฟและ Technical Analysis Widget ฟรีของ TradingView เท่านั้น TradingView ไม่เปิด API สาธารณะให้อ่านข้อมูล OHLC หรือค่า Indicator จาก Widget ดังนั้นระบบนี้จะไม่สร้างราคา สัญญาณ หรือผล AI ขึ้นมาเอง หากต้องการ AI วิเคราะห์อัตโนมัติจากแท่งราคา จำเป็นต้องมีแหล่งข้อมูลที่อนุญาตให้อ่านตัวเลขได้</p>
+<section class="section-block" id="paper-section">
+<div class="section-heading"><div><p class="eyebrow">PRACTICE MODE</p><h2>ทดลองเทรดจำลอง</h2></div><span class="tag">NO REAL MONEY</span></div>
+<div class="paper-card">
+<div class="paper-stats"><div><span>รายการที่เปิดอยู่</span><b id="open-count">0</b></div><div><span>กำไร/ขาดทุนที่ปิดแล้ว</span><b id="closed-pnl">0.00 USD</b></div></div>
+<div class="trade-form">
+<label for="entry-price">ราคาเข้า (อ้างอิงจากกราฟ TradingView)</label>
+<input id="entry-price" type="number" inputmode="decimal" step="0.01" min="0" placeholder="กรอกราคาปัจจุบันจากกราฟ">
+<label for="trade-size">ขนาดสัญญาจำลอง (ออนซ์)</label>
+<input id="trade-size" type="number" inputmode="decimal" step="0.01" min="0.01" value="0.10">
+<div class="trade-actions"><button id="buy-btn" class="trade-btn buy">จำลอง BUY ↗</button><button id="sell-btn" class="trade-btn sell">จำลอง SELL ↘</button></div>
+<p class="form-hint">กรอกราคา XAU/USD ที่เห็นบนกราฟก่อนเปิดสถานะ ระบบจะบันทึกเวลาและราคาไว้ในเครื่องนี้</p>
+</div>
+<div class="open-trades"><div class="subhead"><b>สถานะที่กำลังเปิด</b><span>OPEN POSITIONS</span></div><div id="open-trades-list" class="trade-list"><p class="empty-state">ยังไม่มีสถานะจำลอง</p></div></div>
+<div class="closed-trades"><div class="subhead"><b>ประวัติการทดลอง</b><button id="clear-trades" class="text-btn">ล้างประวัติ</button></div><div id="closed-trades-list" class="trade-list"><p class="empty-state">ยังไม่มีรายการที่ปิด</p></div></div>
 </div>
 </section>
-<footer class="footer-note">Gold Trading Analysis <span>·</span> เครื่องมือประกอบการวิเคราะห์ ไม่ใช่คำแนะนำการลงทุน</footer>
+<footer class="footer-note">Paper Trading ใช้เพื่อฝึกฝนเท่านั้น · ไม่ส่งคำสั่งซื้อขายจริง · ไม่ใช่คำแนะนำการลงทุน</footer>
 </main>
 <nav class="bottom-nav" aria-label="เมนูหลัก">
-<a class="nav-item active" href="#home"><span>⌂</span><small>หน้าหลัก</small></a>
-<a class="nav-item" href="#chart-section"><span>▥</span><small>กราฟ</small></a>
-<a class="nav-item" href="#analysis-section"><span>⌁</span><small>Indicator</small></a>
-<a class="nav-item" href="#about-section"><span>ⓘ</span><small>ข้อมูล</small></a>
+<a class="nav-item active" href="#home"><span>⌂</span><small>กราฟ</small></a>
+<a class="nav-item" href="#analysis-section"><span>⌁</span><small>สัญญาณ</small></a>
+<a class="nav-item" href="#paper-section"><span>⇅</span><small>ทดลองเทรด</small></a>
 </nav>
 </div>
+<div id="toast" class="toast" role="status"></div>
 <script type="module" src="./assets/js/app.js"></script>
-</body>
-</html>
+</body></html>
