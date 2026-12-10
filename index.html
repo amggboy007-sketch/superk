@@ -4,78 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090b0e">
-<meta name="description" content="Gold Trading Analysis — วิเคราะห์ตลาดทองคำ XAU/USD ด้วยกราฟ TradingView, CCI และ MACD">
+<meta name="description" content="Gold Trading Analysis — กราฟทองคำ XAU/USD จาก TradingView">
 <title>Gold Trading Analysis | XAU/USD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/css/style.css">
-<script type="module" src="https://www.tradingview-widget.com/w/en/tv-mini-chart.js"></script>
 </head>
 <body>
 <div class="app-shell">
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="Gold Trading Analysis home"><span class="brand-mark">G</span><span><b>GOLD</b><small>TRADING ANALYSIS</small></span></a>
-    <div class="top-actions"><span class="market-status"><i></i><span id="connection-label">รอข้อมูลตลาด</span></span><button class="icon-btn" id="refresh-btn" aria-label="รีเฟรชข้อมูล" title="รีเฟรช">↻</button></div>
-  </header>
-
-  <main id="home" class="main-content">
-    <section class="page-heading">
-      <div><p class="eyebrow">MARKET OVERVIEW</p><h1>Gold Market</h1><p class="subheading">ภาพรวมตลาดทองคำ Spot · XAU/USD</p></div>
-      <div class="updated">อัปเดตล่าสุด <b id="updated-at">—</b></div>
-    </section>
-
-    <section class="price-card panel">
-      <div class="price-top"><span class="symbol-pill">XAU / USD</span><span class="source-label">TWELVE DATA · SPOT</span></div>
-      <div class="price-line"><div><div id="current-price" class="price-value">กำลังโหลด</div><div id="price-change" class="price-change neutral">รอข้อมูลราคา</div></div><div class="price-unit">USD <span>ต่อทรอยออนซ์</span></div></div>
-      <div class="price-foot"><span>ราคาจากข้อมูล OHLC</span><span id="data-state">ยังไม่ได้เชื่อมต่อข้อมูล</span></div>
-    </section>
-
-    <section class="section-block chart-section" id="chart-section">
-      <div class="section-heading"><div><p class="eyebrow">LIVE MARKET CHART</p><h2>กราฟราคา</h2></div><span class="tag">TRADINGVIEW</span></div>
-      <div class="chart-toolbar"><span>XAUUSD · GOLD SPOT</span><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">เปิด TradingView ↗</a></div>
-      <div class="tv-wrap"><tv-mini-chart symbol="OANDA:XAUUSD" theme="light" locale="th" date-range="12M" autosize></tv-mini-chart><div class="tv-fallback" id="tv-fallback">กำลังโหลดกราฟจาก TradingView…</div></div>
-      <p class="helper-note">กราฟ TradingView ใช้สำหรับดูภาพตลาด ส่วน CCI และ MACD ด้านล่างคำนวณแยกจากข้อมูล OHLC ของ Twelve Data</p>
-    </section>
-
-    <section class="section-block" id="indicators-section">
-      <div class="section-heading"><div><p class="eyebrow">TECHNICAL INDICATORS</p><h2>เครื่องมือวิเคราะห์</h2></div><span class="tag">OHLC BASED</span></div>
-      <div class="timeframes" role="group" aria-label="เลือกกรอบเวลา">
-        <button data-interval="1min">1m</button><button data-interval="5min" class="active">5m</button><button data-interval="15min">15m</button><button data-interval="30min">30m</button><button data-interval="1h">1H</button><button data-interval="4h">4H</button><button data-interval="1day">1D</button>
-      </div>
-      <div class="indicator-grid">
-        <article class="panel indicator-card"><div class="indicator-head"><div><span class="indicator-name">CCI</span><span class="indicator-period">PERIOD 20</span></div><span id="cci-state" class="signal-chip neutral">รอข้อมูล</span></div><div id="cci-value" class="indicator-value">—</div><div class="meter"><div id="cci-meter" class="meter-fill"></div></div><div class="meter-labels"><span>-200</span><span>0</span><span>+200</span></div><p id="cci-description" class="indicator-desc">Commodity Channel Index</p></article>
-        <article class="panel indicator-card"><div class="indicator-head"><div><span class="indicator-name">MACD</span><span class="indicator-period">12 · 26 · 9</span></div><span id="macd-state" class="signal-chip neutral">รอข้อมูล</span></div><div id="macd-value" class="indicator-value">—</div><div class="macd-bars"><span id="macd-line"></span><span id="signal-line"></span><span id="hist-line"></span></div><div class="macd-legend"><span><i class="dot blue"></i> MACD</span><span><i class="dot gray"></i> Signal</span><span><i class="dot green"></i> Histogram</span></div><p id="macd-description" class="indicator-desc">Moving Average Convergence Divergence</p></article>
-      </div>
-    </section>
-
-    <section class="section-block" id="analysis-section">
-      <div class="section-heading"><div><p class="eyebrow">MARKET INTERPRETATION</p><h2>สรุปสัญญาณตลาด</h2></div><span class="tag">TECHNICAL</span></div>
-      <div class="panel summary-panel">
-        <div class="summary-row"><span>แนวโน้มจาก CCI</span><b id="summary-cci">รอข้อมูล</b></div>
-        <div class="summary-row"><span>โมเมนตัมจาก MACD</span><b id="summary-macd">รอข้อมูล</b></div>
-        <div class="summary-row"><span>ภาพรวมทางเทคนิค</span><b id="summary-overall">ยังไม่มีข้อมูลเพียงพอ</b></div>
-        <p class="helper-note" id="summary-note">ระบบจะแสดงผลเมื่อได้รับแท่งราคาเพียงพอจาก Twelve Data</p>
-      </div>
-    </section>
-
-    <section class="section-block" id="ai-section">
-      <div class="section-heading"><div><p class="eyebrow">AI MARKET ASSISTANT</p><h2>วิเคราะห์ด้วย AI</h2></div><span class="tag">AI + INDICATORS</span></div>
-      <div class="panel ai-panel"><div class="ai-intro"><span class="ai-icon">✳</span><div><b>Gold Market Analysis</b><p>ให้ AI อธิบายแนวโน้มจากข้อมูลราคาและ Indicator จริง</p></div></div><button id="analyze-btn" class="primary-btn" disabled>วิเคราะห์ตลาดตอนนี้ <span>→</span></button><div id="ai-result" class="ai-result" aria-live="polite">รอข้อมูลตลาดเพื่อเริ่มวิเคราะห์</div></div>
-    </section>
-
-    <section class="section-block" id="history-section"><div class="section-heading"><div><p class="eyebrow">SESSION LOG</p><h2>ประวัติการวิเคราะห์</h2></div><button id="clear-history" class="text-btn">ล้างประวัติ</button></div><div id="history-list" class="panel history-list"><p class="empty-state">ยังไม่มีประวัติการวิเคราะห์ในอุปกรณ์นี้</p></div></section>
-    <footer class="footer-note">Gold Trading Analysis <span>·</span> เครื่องมือประกอบการวิเคราะห์ ไม่ใช่คำแนะนำการลงทุน</footer>
-  </main>
-
-  <nav class="bottom-nav" aria-label="เมนูหลัก">
-    <a class="nav-item active" href="#home"><span>⌂</span><small>หน้าหลัก</small></a>
-    <a class="nav-item" href="#chart-section"><span>▥</span><small>กราฟ</small></a>
-    <a class="nav-item" href="#ai-section"><span>✳</span><small>AI วิเคราะห์</small></a>
-    <a class="nav-item" href="#history-section"><span>◷</span><small>ประวัติ</small></a>
-  </nav>
+<header class="topbar">
+<a class="brand" href="#home"><span class="brand-mark">G</span><span><b>GOLD</b><small>TRADING ANALYSIS</small></span></a>
+<div class="top-actions"><span class="market-status live"><i></i><span>TRADINGVIEW DATA</span></span></div>
+</header>
+<main id="home" class="main-content">
+<section class="page-heading"><div><p class="eyebrow">MARKET OVERVIEW</p><h1>Gold Market</h1><p class="subheading">วิเคราะห์ทองคำ Spot · XAU/USD</p></div><div class="updated">แหล่งข้อมูล <b>TradingView</b></div></section>
+<section class="price-card panel">
+<div class="price-top"><span class="symbol-pill">XAU / USD</span><span class="source-label">TRADINGVIEW · OANDA</span></div>
+<div class="price-line"><div><div class="price-value">ราคาตลาด XAUUSD</div><div class="price-change neutral">ดูราคาล่าสุดจากกราฟด้านล่าง</div></div><div class="price-unit">GOLD <span>Spot</span></div></div>
+<div class="price-foot"><span>ข้อมูลจาก TradingView Widget</span><a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener">เปิดหน้าราคา ↗</a></div>
+</section>
+<section class="section-block chart-section" id="chart-section">
+<div class="section-heading"><div><p class="eyebrow">LIVE MARKET CHART</p><h2>กราฟราคาทองคำ</h2></div><span class="tag">FREE WIDGET</span></div>
+<div class="tv-wrap" style="height:560px;min-height:420px">
+<div class="tradingview-widget-container" style="height:100%;width:100%">
+<div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+<div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/OANDA-XAUUSD/" rel="noopener" target="_blank"><span>ดูกราฟ XAUUSD บน TradingView</span></a></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"15","timezone":"Asia/Bangkok","theme":"light","style":"1","locale":"th","allow_symbol_change":false,"calendar":false,"support_host":"https://www.tradingview.com"}
+</script>
 </div>
-<div id="toast" class="toast" role="status"></div>
+</div>
+<p class="helper-note">กราฟและราคาจะแสดงจากระบบของ TradingView โดยตรง ไม่ผ่าน API ของเว็บไซต์นี้ สามารถเปลี่ยน Timeframe ซูม และเลื่อนกราฟจากแถบเครื่องมือในกราฟได้</p>
+</section>
+<section class="section-block" id="analysis-section">
+<div class="section-heading"><div><p class="eyebrow">TECHNICAL ANALYSIS</p><h2>สัญญาณทางเทคนิค</h2></div><span class="tag">TRADINGVIEW</span></div>
+<div class="tv-wrap" style="min-height:440px">
+<div class="tradingview-widget-container" style="width:100%">
+<div class="tradingview-widget-container__widget"></div>
+<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+{"interval":"1D","width":"100%","isTransparent":false,"height":"450","symbol":"OANDA:XAUUSD","showIntervalTabs":true,"displayMode":"single","locale":"th","colorTheme":"light"}
+</script>
+</div>
+</div>
+<p class="helper-note">สัญญาณทางเทคนิคและค่า Indicator เป็นข้อมูลที่ Widget ของ TradingView แสดงให้ดู ไม่ได้ถูกดึงออกมาคำนวณซ้ำในเว็บไซต์</p>
+</section>
+<section class="section-block" id="about-section">
+<div class="section-heading"><div><p class="eyebrow">ABOUT THIS DASHBOARD</p><h2>ข้อมูลและข้อจำกัด</h2></div><span class="tag">NO API KEY</span></div>
+<div class="panel summary-panel">
+<div class="summary-row"><span>ผู้ให้บริการข้อมูล</span><b>TradingView</b></div>
+<div class="summary-row"><span>ค่าใช้จ่าย API</span><b class="bull">ไม่ต้องใช้</b></div>
+<div class="summary-row"><span>API Key / Login</span><b class="bull">ไม่ต้องใช้</b></div>
+<p class="helper-note">เว็บไซต์ฝังกราฟและ Technical Analysis Widget ฟรีของ TradingView เท่านั้น TradingView ไม่เปิด API สาธารณะให้อ่านข้อมูล OHLC หรือค่า Indicator จาก Widget ดังนั้นระบบนี้จะไม่สร้างราคา สัญญาณ หรือผล AI ขึ้นมาเอง หากต้องการ AI วิเคราะห์อัตโนมัติจากแท่งราคา จำเป็นต้องมีแหล่งข้อมูลที่อนุญาตให้อ่านตัวเลขได้</p>
+</div>
+</section>
+<footer class="footer-note">Gold Trading Analysis <span>·</span> เครื่องมือประกอบการวิเคราะห์ ไม่ใช่คำแนะนำการลงทุน</footer>
+</main>
+<nav class="bottom-nav" aria-label="เมนูหลัก">
+<a class="nav-item active" href="#home"><span>⌂</span><small>หน้าหลัก</small></a>
+<a class="nav-item" href="#chart-section"><span>▥</span><small>กราฟ</small></a>
+<a class="nav-item" href="#analysis-section"><span>⌁</span><small>Indicator</small></a>
+<a class="nav-item" href="#about-section"><span>ⓘ</span><small>ข้อมูล</small></a>
+</nav>
+</div>
 <script type="module" src="./assets/js/app.js"></script>
 </body>
 </html>
